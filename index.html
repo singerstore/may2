@@ -1,1 +1,319 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06101f">
+  <title>Xác nhận truy cập</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      color: #f7fbff;
+      background: radial-gradient(ellipse at 18% 12%, #12315a 0, transparent 38%),
+                  radial-gradient(ellipse at 86% 85%, #073643 0, transparent 34%), #030b18;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: min(100%, 480px);
+      border: 1px solid #28617b;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(13, 39, 68, .96), rgba(5, 16, 33, .98));
+      box-shadow: 0 24px 80px #0008, inset 0 0 35px #0e4b6622;
+      padding: clamp(24px, 6vw, 42px) clamp(18px, 5vw, 32px);
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: #68eaff;
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .24em;
+    }
+
+    .shield {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      margin: 0 auto 12px;
+      border: 1px solid #3485a9;
+      border-radius: 20px;
+      background: #0c3455;
+      color: #67f0d0;
+      font-size: 34px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 5vw, 1.8rem);
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+
+    .subtitle {
+      margin: 12px 0 24px;
+      color: #b6d5e8;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .human-check {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 76px;
+      padding: 12px 14px;
+      border: 1px solid #a6d9ff;
+      border-radius: 20px;
+      background: #eef7ff;
+      color: #111827;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .human-check input {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      margin: 0;
+      accent-color: #1689e8;
+      cursor: pointer;
+    }
+
+    .check-copy { flex: 1; }
+    .check-copy strong { display: block; font-size: .96rem; }
+    .check-copy small { display: block; margin-top: 5px; color: #64748b; font-size: .78rem; }
+    .mini-shield { color: #1689e8; font-size: 1.45rem; }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 2px 9px;
+      color: #8db4d5;
+      font-size: .72rem;
+      text-align: left;
+    }
+    .slider-labels span:last-child { color: #4df0d3; text-align: right; }
+
+    .slider-wrap {
+      position: relative;
+      height: 58px;
+      overflow: hidden;
+      border: 1px solid #367797;
+      border-radius: 16px;
+      background: #0b243b;
+    }
+
+    .slider-wrap::before {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #d7edff;
+      content: "Kéo nút sang phải để tiếp tục";
+      font-size: .84rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .slider-wrap input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    .slider-thumb {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      display: grid;
+      width: 48px;
+      height: 46px;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff, #d6f1ff);
+      color: #0876c9;
+      font-size: 1.6rem;
+      font-weight: 900;
+      pointer-events: none;
+      transition: left .08s linear;
+    }
+
+    .slider-wrap:focus-within { outline: 2px solid #69dcff; outline-offset: 3px; }
+    .ready-note { min-height: 20px; margin: 18px 0 0; color: #d6e8f4; font-size: .8rem; }
+
+    .step-two {
+      border-color: #80631f;
+      background: linear-gradient(155deg, #151012, #050505 70%);
+      box-shadow: 0 22px 70px #000b, 0 0 32px #d49b1b2b;
+      padding: clamp(26px, 7vw, 42px) clamp(20px, 5vw, 32px);
+    }
+
+    .gift-icon { margin: 0 0 12px; font-size: 2.8rem; line-height: 1; }
+    .step-two h1 { font-size: clamp(1.45rem, 5vw, 1.9rem); text-transform: uppercase; text-shadow: 0 2px 18px #f7bc4080; }
+    .step-two h1 span { color: #f2a5e8; }
+    .gift-art { margin: 12px 0 20px; font-size: clamp(6rem, 28vw, 9.5rem); line-height: 1.05; filter: drop-shadow(0 8px 18px #f0ad2d50); }
+
+    .age-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 4px 20px;
+      color: #fff2c9;
+      font-size: .84rem;
+      font-weight: 650;
+      line-height: 1.55;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .age-check input {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      margin: 2px 0 0;
+      accent-color: #e8ad35;
+      cursor: pointer;
+    }
+
+    .open-button {
+      width: 100%;
+      min-height: 58px;
+      border: 1px solid #8a6a2c;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7c95b, #d28d20);
+      color: #201606;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: filter .2s, transform .2s;
+    }
+
+    .open-button:disabled {
+      border-color: #484848;
+      background: #252525;
+      color: #aaa;
+      cursor: not-allowed;
+    }
+
+    .open-button:not(:disabled):hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .open-button:focus-visible, .human-check:focus-within, .age-check:focus-within { outline: 2px solid #ffe08a; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 380px) {
+      .human-check { gap: 9px; padding: 10px; }
+      .check-copy small { font-size: .7rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" id="human-step" aria-labelledby="human-title">
+      <p class="eyebrow">XÁC NHẬN TRUY CẬP</p>
+      <div class="shield" aria-hidden="true">♢</div>
+      <h1 id="human-title">Xác minh bạn là con người</h1>
+      <p class="subtitle">Nhấn vào ô xác nhận hoặc trượt thanh để tiếp tục</p>
+
+      <label class="human-check">
+        <input id="human-confirm" type="checkbox">
+        <span class="check-copy">
+          <strong>Tôi không phải robot</strong>
+          <small>Bấm để xác nhận và tiếp tục</small>
+        </span>
+        <span class="mini-shield" aria-hidden="true">◈</span>
+      </label>
+
+      <div class="slider-labels" aria-hidden="true">
+        <span>HOẶC TRƯỢT ĐỂ XÁC NHẬN</span>
+        <span>TIẾP TỤC</span>
+      </div>
+      <div class="slider-wrap">
+        <div class="slider-thumb" id="slider-thumb" aria-hidden="true">➜</div>
+        <input id="slider" type="range" min="0" max="100" value="0" aria-label="Kéo sang phải để xác nhận">
+      </div>
+      <p class="ready-note" id="step-status" aria-live="polite">Sẵn sàng xác minh</p>
+    </section>
+
+    <section class="card step-two" id="age-step" aria-labelledby="age-title" hidden>
+      <div class="gift-icon" aria-hidden="true">🎁</div>
+      <h1 id="age-title">Chào mừng đến với<br><span>quà tặng brandgif VN:D88</span></h1>
+      <div class="gift-art" aria-hidden="true">🎁</div>
+      <label class="age-check">
+        <input id="age-confirm" type="checkbox">
+        <span>Tôi xác nhận đủ 18 tuổi và đồng ý nhận khuyến mãi.</span>
+      </label>
+      <button class="open-button" id="open-button" type="button" disabled>MỞ / OPEN</button>
+    </section>
+  </main>
+
+  <script>
+    const humanStep = document.getElementById('human-step');
+    const ageStep = document.getElementById('age-step');
+    const humanConfirm = document.getElementById('human-confirm');
+    const slider = document.getElementById('slider');
+    const sliderThumb = document.getElementById('slider-thumb');
+    const ageConfirm = document.getElementById('age-confirm');
+    const openButton = document.getElementById('open-button');
+    const stepStatus = document.getElementById('step-status');
+
+    function continueToAgeStep() {
+      humanStep.hidden = true;
+      ageStep.hidden = false;
+      ageConfirm.focus();
+    }
+
+    humanConfirm.addEventListener('change', () => {
+      if (humanConfirm.checked) continueToAgeStep();
+    });
+
+    slider.addEventListener('input', () => {
+      const progress = Number(slider.value);
+      const available = slider.clientWidth - sliderThumb.offsetWidth - 10;
+      sliderThumb.style.left = `${5 + available * progress / 100}px`;
+      stepStatus.textContent = progress >= 95 ? 'Đã xác nhận' : 'Sẵn sàng xác minh';
+      if (progress >= 95) continueToAgeStep();
+    });
+
+    ageConfirm.addEventListener('change', () => {
+      openButton.disabled = !ageConfirm.checked;
+    });
+
+    openButton.addEventListener('click', () => {
+      if (ageConfirm.checked) window.location.assign('https://vnd886.com/?cid=4077852');
+    });
+  </script>
+</body>
+</html>
